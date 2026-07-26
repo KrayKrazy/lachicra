@@ -1,0 +1,4 @@
+# Netlify Redirects
+# URL limpa: /cardapio → pasta /cardapio/index.html (Netlify resolve automaticamente)
+# Garantia extra caso alguém acesse /cardapio.html → redireciona para /cardapio
+/cardapio.html  /cardapio  301!
