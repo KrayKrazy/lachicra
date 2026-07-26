@@ -650,34 +650,83 @@
       font-style: italic;
     }
 
-    /* CTA para cardápio completo */
-    .cardapio-cta {
+    /* CTA para cardápio completo — HERO BUTTON */
+    .cardapio-cta-full {
       text-align: center;
-      margin-top: 52px;
+      padding: 80px 0 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
     }
 
-    .btn-cardapio-full {
+    .cardapio-cta-full h2 {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0;
+    }
+
+    .cardapio-cta-full p {
+      color: var(--ink-light);
+      font-size: 1rem;
+      line-height: 1.75;
+      max-width: 480px;
+      margin: 0;
+    }
+
+    .btn-cardapio-hero {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 16px 40px;
-      border: 1.5px solid var(--rose);
-      border-radius: 50px;
-      color: var(--rose);
-      font-family: 'Jost', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-decoration: none;
-      text-transform: uppercase;
-      transition: all 0.3s;
-      background: transparent;
-    }
-
-    .btn-cardapio-full:hover {
+      gap: 14px;
+      padding: 20px 52px;
       background: var(--rose);
       color: #fff;
-      box-shadow: 0 0 30px rgba(232,49,122,0.5);
+      border-radius: 50px;
+      font-family: 'Jost', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 8px 40px rgba(232,49,122,0.45), 0 0 0 0 rgba(232,49,122,0.3);
+      animation: pulse-btn 3s ease-in-out infinite;
+      margin-top: 8px;
+    }
+
+    @keyframes pulse-btn {
+      0%, 100% { box-shadow: 0 8px 40px rgba(232,49,122,0.45), 0 0 0 0 rgba(232,49,122,0.3); }
+      50% { box-shadow: 0 8px 40px rgba(232,49,122,0.55), 0 0 0 14px rgba(232,49,122,0); }
+    }
+
+    .btn-cardapio-hero:hover {
+      background: #c41d60;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 50px rgba(232,49,122,0.6);
+      animation: none;
+    }
+
+    .btn-cardapio-hero-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      flex-shrink: 0;
+    }
+
+    .btn-arrow { transition: transform 0.2s; }
+    .btn-cardapio-hero:hover .btn-arrow { transform: translateX(4px); }
+
+    .cardapio-hint {
+      font-size: 0.78rem !important;
+      color: rgba(255,255,255,0.25) !important;
+      letter-spacing: 0.08em;
+      margin: 0 !important;
+      font-family: 'Jost', sans-serif;
     }
 
     /* ══════════════════════════════════════
@@ -1342,108 +1391,34 @@
   </div>
 </section>
 
-<!-- ═══ CARDÁPIO PREVIEW ═══ -->
+<!-- ═══ CARDÁPIO CTA ═══ -->
 <section id="cardapio" aria-labelledby="cardapio-title">
   <div class="container" style="position:relative;z-index:2;">
-    <div class="cardapio-header reveal">
+    <div class="cardapio-cta-full reveal">
+
       <span class="section-label">O que você vai amar</span>
       <h2 id="cardapio-title">Nosso Cardápio</h2>
-      <p>Cada item criado para transformar sua pausa em um momento de puro prazer.</p>
-    </div>
+      <p>Cada item criado para transformar sua pausa em um momento de puro prazer.<br>Clique para ver tudo o que preparamos com carinho para você.</p>
 
-    <div class="menu-tabs" role="tablist">
-      <button class="menu-tab active" data-cat="todos" role="tab" id="tab-todos" aria-selected="true">Todos</button>
-      <button class="menu-tab" data-cat="cafes" role="tab" id="tab-cafes" aria-selected="false">☕ Cafés</button>
-      <button class="menu-tab" data-cat="doces" role="tab" id="tab-doces" aria-selected="false">🍰 Doces</button>
-      <button class="menu-tab" data-cat="salgados" role="tab" id="tab-salgados" aria-selected="false">🥐 Salgados</button>
-    </div>
-
-    <div class="menu-grid" id="menuGrid">
-
-      <div class="menu-card reveal" data-category="cafes">
-        <div class="menu-card-img">
-          <img src="assets/img/frappe.jpg" alt="Frappé artesanal La Chicra" loading="lazy" />
-          <span class="menu-card-tag">⭐ Destaque</span>
-        </div>
-        <div class="menu-card-body">
-          <h3>Frappé Artesanal</h3>
-          <p>Café gelado em camadas com creme de leite e calda de caramelo. Uma experiência à parte.</p>
-          <div class="menu-card-price">A partir de R$ 18</div>
-        </div>
-      </div>
-
-      <div class="menu-card reveal reveal-delay-1" data-category="cafes">
-        <div class="menu-card-img">
-          <img src="assets/img/cafe-pressao.jpg" alt="Café na prensa francesa La Chicra" loading="lazy" />
-          <span class="menu-card-tag">Especial</span>
-        </div>
-        <div class="menu-card-body">
-          <h3>Café de Pressão</h3>
-          <p>Prensa francesa com grão selecionado. Ritual de preparo que faz a diferença na xícara.</p>
-          <div class="menu-card-price">A partir de R$ 14</div>
-        </div>
-      </div>
-
-      <div class="menu-card reveal reveal-delay-2" data-category="cafes">
-        <div class="menu-card-img">
-          <img src="assets/img/cafe-quente.jpg" alt="Café quente sendo servido" loading="lazy" />
-          <span class="menu-card-tag">Clássico</span>
-        </div>
-        <div class="menu-card-body">
-          <h3>Café Quentinho</h3>
-          <p>O abraço da tarde. Café fresco, filtrado na hora, servido com carinho e delicadeza.</p>
-          <div class="menu-card-price">A partir de R$ 8</div>
-        </div>
-      </div>
-
-      <div class="menu-card reveal" data-category="doces">
-        <div class="menu-card-img">
-          <img src="assets/img/torta-morango.jpg" alt="Torta de morango La Chicra Café" loading="lazy" />
-          <span class="menu-card-tag">❤️ Favorita</span>
-        </div>
-        <div class="menu-card-body">
-          <h3>Torta de Morango</h3>
-          <p>Creme suave, morangos frescos e cobertura de chantilly. A eleita do Instagram!</p>
-          <div class="menu-card-price">A partir de R$ 18</div>
-        </div>
-      </div>
-
-      <div class="menu-card reveal reveal-delay-1" data-category="doces">
-        <div class="menu-card-img">
-          <img src="assets/img/torta-banoffee.jpg" alt="Torta Banoffee La Chicra Café" loading="lazy" />
-          <span class="menu-card-tag">Artesanal</span>
-        </div>
-        <div class="menu-card-body">
-          <h3>Torta Banoffee</h3>
-          <p>Base crocante, doce de leite, banana e chantilly com raspas de chocolate. Irresistível.</p>
-          <div class="menu-card-price">A partir de R$ 18</div>
-        </div>
-      </div>
-
-      <div class="menu-card reveal reveal-delay-2" data-category="salgados">
-        <div class="menu-card-img">
-          <img src="assets/img/croissant.jpg" alt="Croissant artesanal La Chicra" loading="lazy" />
-          <span class="menu-card-tag">🥇 Mais pedido</span>
-        </div>
-        <div class="menu-card-body">
-          <h3>Croissant Artesanal</h3>
-          <p>Recheado com presunto e muçarela ou Nutella com avelãs. Crocante por fora, macio por dentro.</p>
-          <div class="menu-card-price">A partir de R$ 20</div>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="cardapio-cta reveal">
-      <a href="/cardapio" class="btn-cardapio-full" id="cardapio-full-btn">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      <a href="/cardapio" class="btn-cardapio-hero" id="cardapio-full-btn">
+        <span class="btn-cardapio-hero-icon">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+          </svg>
+        </span>
         Ver Cardápio Completo
+        <svg class="btn-arrow" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
       </a>
+
+      <p class="cardapio-hint">☕ Cafés · 🍰 Doces · 🥐 Salgados · 🧊 Gelados e muito mais</p>
+
     </div>
   </div>
-</section>
 
 <!-- ═══ AMBIENTE ═══ -->
+
 <section id="ambiente" aria-labelledby="ambiente-title">
   <span class="section-tab">O Espaço</span>
   <div class="container">
